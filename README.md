@@ -1,54 +1,58 @@
-## Instrucciones de instalación y ejecución
+# Rain Collector — Videojuego 2D en Java (LibGDX)
 
-Proyecto desarrollado en **Java**, utilizando **LibGDX** y **Gradle**  
-(ambos vienen incluidos en la carpeta del proyecto).
+Videojuego arcade 2D desarrollado en **Java** con **LibGDX** y **Gradle**, enfocado en la aplicación práctica de **Programación Orientada a Objetos (POO)** y **patrones de diseño** para extender mecánicas, comportamientos dinámicos y progresión de dificultad.
 
-### 1. Instalación
-
-1. Descargar y descomprimir el archivo:  
-   `GameLluvia (Recolecta Gotas).zip`
-
-2. Abrir un IDE de preferencia (Realizado en Intellij IDEA).
-
-3. Seleccionar **Open / Import Project** y abrir la carpeta del proyecto.
-
-4. El IDE detectará el archivo `build.gradle`.  
-   De ser necesario, permitir que Gradle descargue las dependencias.
+> *(Opcional: agrega aquí un GIF o captura de pantalla del juego corriendo)*
 
 ---
 
-### 2. Ejecución del juego
+## Arquitectura y Patrones de Diseño aplicados
 
-1. Ir a: desktop/src/com.mygdx.game/Lwjgl3Launcher.java
+El proyecto toma una base de juego 2D y la refactoriza/extiende aplicando principios POO (encapsulamiento, herencia, polimorfismo e interfaces) junto con tres patrones de diseño clave:
 
-2. Hacer clic derecho → **Run "Lwjgl3Launcher"**
-
-El juego iniciará en una ventana de **800×480**.
+- **Singleton:** Gestión centralizada del ciclo de vida y lanzamiento de la instancia principal del juego.
+- **Factory:** Creación desacoplada de los distintos objetos que caen en pantalla (gotas buenas, gotas dañinas y power-ups), facilitando agregar nuevos tipos sin modificar la lógica principal.
+- **Strategy:** Cambio dinámico del comportamiento del tarro/balde recolector (movimiento, respuesta a power-ups y reglas de captura) en tiempo de ejecución.
 
 ---
 
-## Mecánicas y funciones del juego
+## Mecánicas y progresión
 
 ### Controles
+| Tecla | Acción |
+|---|---|
+| `←` / `→` | Mover el tarro recolector |
+| `ESC` | Pausar / reanudar la partida |
+| `F3` | Mostrar / ocultar *hitboxes* de colisión (modo debug) |
+| `R` | Reinicio rápido de la partida |
 
-Flechas izquierda o derecha: Mover el tarro
+### Etapas de dificultad y eventos
+- **Etapa 1 (Inicio):** Caída estándar de gotas buenas y malas.
+- **Etapa 2 (1.000 puntos):** Aumento de velocidad de caída y cambio a trayectoria **diagonal**.
+- **Etapa 3 (2.500 puntos):** Patrón combinado **diagonal + serpenteante** para distintos objetos.
+- **Escenario Bonus Tormenta:** Al recolectar **3 power-ups Tormenta**, se activa una lluvia torrencial compuesta únicamente por gotas buenas para maximizar puntaje por tiempo limitado.
 
-**ESC**: Pausar/reanudar el juego
+---
 
-**F3**: Mostrar/ocultar visualización de hitbox (colisiones)
+## Stack tecnológico
 
-**R**: Reiniciado rapido
+- **Lenguaje:** Java
+- **Framework gráfico:** LibGDX (resolución `800×480`)
+- **Gestor de dependencias y build:** Gradle
+- **IDE de desarrollo:** IntelliJ IDEA
 
 ---
 
-### Eventos
+## Instalación y ejecución
 
-El juego aumenta su dificultad en función del puntaje y de los power-ups obtenidos:
-
-**Etapa 2 — 1000 puntos**: Aumenta velocidad de caída + las gotas buenas/malas caen con patrón **diagonal**
-
-**Etapa 3 — 2500 puntos**: Cae lluvia en patrón **diagonal + serpentenante para otros objetos**
-
-**Escenario Bonus Tormenta** (Al recolectar **3 power-ups Tormenta**): **lluvia torrencial solo de gotas buenas**, puntaje rápido asegurado por tiempo limitado
-
----
+1. Clonar el repositorio:
+   ```bash
+   git clone https://github.com/PochiFly29/rain-collector-libgdx.git
+   ```
+2. Abrir la carpeta en **IntelliJ IDEA** (o tu IDE Java preferido) mediante **Open / Import Project**.
+3. Permitir que **Gradle** sincronice y descargue las dependencias definidas en `build.gradle`.
+4. Ubicar el lanzador de escritorio:
+   ```text
+   desktop/src/com/mygdx/game/Lwjgl3Launcher.java
+   ```
+5. Clic derecho → **Run `Lwjgl3Launcher`**.
